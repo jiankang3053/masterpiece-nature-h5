@@ -1,0 +1,288 @@
+:root {
+  --paper: #f4efe6;
+  --paper-card: #fcf9f2;
+  --ink: #1a2126;
+  --ink-mid: #474137;
+  --ink-muted: #7d7465;
+  --pine: #1e353a;
+  --pine-soft: #2f5d62;
+  --bronze: #9a7e4c;
+  --bronze-light: rgba(154, 126, 76, 0.34);
+  --vermilion: #a63d33;
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", "FangSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Desktop Museum Gallery Desk Mat (Mobile fills 100% edge-to-edge) */
+.museum-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(154, 126, 76, 0.1), transparent 44%),
+    radial-gradient(circle at 82% 78%, rgba(47, 93, 98, 0.1), transparent 48%),
+    radial-gradient(rgba(30, 53, 58, 0.06) 1px, transparent 1px),
+    #ebe4d6;
+  background-size: 100% 100%, 100% 100%, 18px 18px, 100% 100%;
+}
+
+.museum-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  background-image: radial-gradient(rgba(30, 36, 42, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+@media (min-width: 520px) {
+  .museum-viewport {
+    width: 390px;
+    height: min(844px, 94dvh);
+    border-radius: 26px;
+    border: 1px solid rgba(154, 126, 76, 0.45);
+    box-shadow:
+      0 30px 80px rgba(24, 30, 34, 0.18),
+      0 2px 10px rgba(24, 30, 34, 0.06),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  }
+}
+
+.scroll-clean {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scroll-clean::-webkit-scrollbar {
+  display: none;
+}
+
+/* Museum Hotspot Pin with gentle archival pulse */
+@keyframes pinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(252, 249, 242, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35); }
+  70% { box-shadow: 0 0 0 12px rgba(252, 249, 242, 0), 0 4px 12px rgba(0, 0, 0, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(252, 249, 242, 0), 0 4px 12px rgba(0, 0, 0, 0.35); }
+}
+
+@keyframes stampDrop {
+  0% { transform: scale(2.1) rotate(-18deg); opacity: 0; }
+  65% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+@keyframes cardFadeIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.museum-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 252, 244, 0.94);
+  background: rgba(24, 42, 52, 0.62);
+  color: #faf6ee;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  animation: pinPulse 2.6s ease-out infinite;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  z-index: 10;
+}
+
+.museum-hotspot.active {
+  background: #c99a52;
+  border-color: #fffdf8;
+  color: #182026;
+  transform: translate(-50%, -50%) scale(1.16);
+  animation: none;
+  box-shadow: 0 0 0 7px rgba(201, 154, 82, 0.34), 0 4px 14px rgba(0, 0, 0, 0.38);
+}
+
+.stamp-seal {
+  animation: stampDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.card-fade {
+  animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom Range Input Styled as Antique Brass Exhibition Slider */
+.museum-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.museum-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fcf9f2;
+  border: 2.2px solid #1e353a;
+  box-shadow: 0 2px 8px rgba(24, 34, 40, 0.28);
+  cursor: pointer;
+}
+
+.museum-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fcf9f2;
+  border: 2.2px solid #1e353a;
+  box-shadow: 0 2px 8px rgba(24, 34, 40, 0.28);
+  cursor: pointer;
+}
+
+/* Museum Action Buttons */
+.museum-btn-primary {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--pine);
+  color: #f7f2e8;
+  border: 1px solid var(--pine);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 3.2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(30, 53, 58, 0.2);
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.museum-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.museum-pill-hud {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 30, 40, 0.56);
+  border: 1px solid rgba(250, 246, 238, 0.34);
+  backdrop-filter: blur(8px);
+  color: rgba(250, 246, 238, 0.94);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.museum-pill-hud.active {
+  background: #c99a52;
+  border-color: #fffdf8;
+  color: #182026;
+  font-weight: 600;
+}
+
+/* Desktop-Only Quiet Curatorial Navigation Dock (Hidden on phones; press 'H' to hide for clean recording) */
+.desktop-curator-dock {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .desktop-curator-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: fixed;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 220px;
+    padding: 16px 14px;
+    border-radius: 18px;
+    background: rgba(252, 249, 242, 0.94);
+    border: 1px solid rgba(154, 126, 76, 0.42);
+    box-shadow: 0 20px 50px rgba(24, 30, 34, 0.12);
+    backdrop-filter: blur(10px);
+    z-index: 40;
+  }
+}
+
+.curator-dock-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(26, 33, 38, 0.1);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  color: var(--ink-mid);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.curator-dock-btn:hover {
+  border-color: var(--bronze);
+  background: rgba(154, 126, 76, 0.08);
+  color: var(--ink);
+}
+
+.curator-dock-btn.active {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #faf6ee;
+}
